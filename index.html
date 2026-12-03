@@ -3,120 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>student debil – giełdy do pobrania</title>
-<meta name="description" content="Giełdus Maximus – uporządkowane giełdy z odpowiedziami, do pobrania za darmo.">
-<!-- Strona ukryta przed Google i innymi wyszukiwarkami. Żeby ją pokazać, usuń linię poniżej i plik robots.txt. -->
 <meta name="robots" content="noindex, nofollow, noarchive">
+<title>student debil – giełdy</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cpath d='M4 36 L16 36 L22 40 L28 10 L35 52 L40 36 L60 36' fill='none' stroke='%23c8372d' stroke-width='6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#1d2330; --muted:#636b78; --soft:#9aa0aa; --blue:#2c5fd6; --red:#c8372d; --green:#2e8b47; --line:#e4e7ec; --bg:#f7f7f5; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
-  a { color: var(--blue); }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
-
-  header { padding: 28px 0 0; }
-  .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
-  .logo svg { width: 190px; height: auto; display: block; }
-
-  .hero { padding: 72px 0 48px; text-align: center; }
-  .hero h1 { font-size: clamp(34px, 6vw, 56px); font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin: 0; }
-  .bar { width: 64px; height: 5px; background: var(--blue); border-radius: 3px; margin: 26px auto; }
-  .hero p { font-size: 18px; color: var(--muted); max-width: 560px; margin: 0 auto; }
-
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 20px; padding-bottom: 64px; }
-  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 26px 26px 22px; display: flex; flex-direction: column; gap: 14px; }
-  .card .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .card h2 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
-  .date { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); white-space: nowrap; }
-  .sub { color: var(--muted); font-size: 15px; margin: -6px 0 0; }
-  .meta { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #eef1f5; color: #4a5466; }
-  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: #fff; }
-  .btn:hover { border-color: #c7ccd4; background: #fafbfc; }
-  .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .btn.primary:hover { background: #2d3546; }
-  .btn svg { width: 18px; height: 18px; flex: none; }
-  .pw { font-size: 13px; color: var(--muted); }
-  .pw code { background: #eef1f5; padding: 2px 6px; border-radius: 5px; font-weight: 600; color: var(--ink); }
-
-  .soon { border-style: dashed; background: transparent; justify-content: center; align-items: center; text-align: center; color: var(--soft); min-height: 180px; }
-
-  footer { border-top: 1px solid var(--line); padding: 36px 0 48px; text-align: center; }
-  footer .legal { font-size: 13px; color: var(--soft); max-width: 680px; margin: 0 auto 14px; }
-  footer .contact { font-size: 14px; color: var(--muted); }
-  footer .contact a { color: var(--ink); font-weight: 600; text-decoration: none; }
-  footer .contact a:hover { text-decoration: underline; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+         font-family: Inter, system-ui, sans-serif; color: #1d2330; background: #f7f7f5; padding: 24px; }
+  .box { width: 100%; max-width: 400px; text-align: center; }
+  .box svg { width: 230px; height: auto; }
+  h1 { font-size: 34px; font-weight: 800; letter-spacing: -.02em; margin: 28px 0 0; }
+  .bar { width: 48px; height: 4px; background: #2c5fd6; border-radius: 2px; margin: 18px auto 26px; }
+  p { color: #636b78; margin: 0 0 22px; }
+  form { display: flex; flex-direction: column; gap: 12px; }
+  label.vh { position: absolute; left: -9999px; }
+  input[type=password] { width: 100%; min-height: 48px; padding: 12px 14px; font: inherit; font-size: 16px; border: 1px solid #d6dae1;
+         border-radius: 10px; background: #fff; color: #1d2330; }
+  input[type=password]:focus { outline: 2px solid #2c5fd6; outline-offset: 1px; border-color: #2c5fd6; }
+  button { min-height: 48px; border: 0; border-radius: 10px; background: #1d2330; color: #fff; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer; }
+  button:hover { background: #2d3546; }
+  button:disabled { opacity: .6; cursor: default; }
+  .rem { display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 14px; color: #636b78; }
+  .err { min-height: 22px; color: #b4332a; font-size: 14px; font-weight: 600; }
+  .foot { margin-top: 40px; font-size: 13px; color: #9aa0aa; }
+  .foot a { color: #636b78; font-weight: 600; text-decoration: none; }
 </style>
 </head>
 <body>
-
-<header>
-  <div class="wrap">
-    <a class="logo" href="./" aria-label="student debil – strona główna">
-      <svg viewBox="0 0 330 60" role="img" aria-label="student debil">
-        <path d="M0 40 L14 40 L22 46 L30 4 L38 54 L44 40 L56 40 L62 34 L70 40 L120 40" fill="none" stroke="#c8372d" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
-        <text x="132" y="50" font-family="Inter, sans-serif" font-weight="800" font-size="30" letter-spacing="-.6"><tspan fill="#1d2330">student </tspan><tspan fill="#c8372d">debil</tspan></text>
-      </svg>
-    </a>
-  </div>
-</header>
-
-<main class="wrap">
-  <section class="hero">
-    <h1>Giełdus Maximus</h1>
-    <div class="bar"></div>
-    <p>Uporządkowane giełdy z odpowiedziami. Do pobrania za darmo, dla kolejnych roczników.</p>
-  </section>
-
-  <section class="grid" aria-label="Giełdy">
-
-    <!-- ===== KAFELEK: Medycyna rodzinna ===== -->
-    <article class="card">
-      <div class="top"><h2>Medycyna rodzinna</h2><span class="date">Grudzień 2026</span></div>
-      <p class="sub">Pytania pogrupowane w działy, odpowiedzi z giełdy i sugerowane odpowiedzi z uzasadnieniem.</p>
-      <div class="meta"><span class="chip">202 pytania</span><span class="chip">10 działów</span><span class="chip">EKG</span></div>
-      <div class="btns">
-        <a class="btn primary" href="pliki/Medycyna_rodzinna_Gieldus_Maximus.pdf" download>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>PDF</a>
-        <a class="btn" href="pliki/Medycyna_rodzinna_Gieldus_Maximus.apkg" download>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Talia Anki</a>
-      </div>
-    </article>
-
-    <!-- ===== KAFELEK: Ortopedia ===== -->
-    <article class="card">
-      <div class="top"><h2>Ortopedia</h2><span class="date">Grudzień 2026</span></div>
-      <p class="sub">Pytania z giełd 2017–2026, egzaminów i podręcznika, z zaznaczoną odpowiedzią i wyjaśnieniem.</p>
-      <div class="meta"><span class="chip">393 pytania</span><span class="chip">giełdy 2017–2026</span></div>
-      <div class="btns">
-        <a class="btn primary" href="pliki/Ortopedia_Gieldus_Maximus.pdf" download>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>PDF</a>
-        <a class="btn" href="https://mega.nz/file/Hr4hyJhK#t3hBP-y82E83WD3WzjwTO0SnEUBA4BpYpLf0MrvgWG4" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Talia Anki</a>
-        <a class="btn" href="https://quizlet.com/pl/1238713575/xabqdzgbcbvr-flash-cards/?i=7et6qp&amp;x=1jqt" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>Quizlet</a>
-        <a class="btn" href="https://mega.nz/file/uqQEECSJ#6UA1DAlP_phY3zbFZH8vMrjwKuYHiPUW--ovEUtK2rs" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Skrypt</a>
-      </div>
-      <div class="pw">Hasło do Quizletu: <code>ortopedia123</code></div>
-    </article>
-
-    <!-- ===== Nowy przedmiot: skopiuj cały blok <article class="card">…</article> powyżej i podmień teksty oraz linki ===== -->
-
-    <div class="card soon">Kolejne giełdy wkrótce</div>
-  </section>
+<main class="box">
+  <svg viewBox="0 0 460 180" role="img" aria-label="student debil">
+    <path d="M0 70 L40 70 L52 70 L60 58 L68 70 L84 70 L92 82 L104 10 L116 96 L126 70 L146 70 L156 60 L168 70 L196 70 L204 82 L216 10 L228 96 L238 70 L258 70 L268 60 L280 70 L300 70 L312 64 L320 76 L330 70 L460 70" fill="none" stroke="#c8372d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="230" y="160" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="54" letter-spacing="-1.5"><tspan fill="#1d2330">student </tspan><tspan fill="#c8372d">debil</tspan></text>
+  </svg>
+  <h1>Giełdus Maximus</h1>
+  <div class="bar"></div>
+  <p>Wpisz hasło, którym pobłogosławił cię student debil.</p>
+  <form id="f">
+    <label class="vh" for="pw">Hasło</label>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Hasło" autofocus required>
+    <label class="rem"><input id="rem" type="checkbox"> Zapamiętaj na tym urządzeniu</label>
+    <button id="go" type="submit">Wejdź</button>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+  <div class="foot">Kontakt: <a href="mailto:studentdebil.kontakt@gmail.com">studentdebil.kontakt@gmail.com</a></div>
 </main>
-
-<footer>
-  <div class="wrap">
-    <p class="legal">Pytania pochodzą z giełd zebranych przez studentów z poprzednich zaliczeń i egzaminów. Student debil nie jest ich autorem ani właścicielem i nie przypisuje sobie praw do nich ani do pracy osób, które je spisywały i przekazywały dalej. Opracowanie ma charakter wyłącznie edukacyjny i niekomercyjny: student debil nie pobiera żadnych opłat za zbieranie ani udostępnianie giełd i robi to charytatywnie, dla kolejnych roczników.</p>
-    <p class="contact">Masz lepsze zdjęcia pytań albo brakujące pytania? Napisz: <a href="mailto:studentdebil.kontakt@gmail.com">studentdebil.kontakt@gmail.com</a></p>
-  </div>
-</footer>
-
+<script>
+const P = {"s": "uu4memsKFU1qa8LzlUKPhA==", "i": "AqX3z8g3MIY8YD21", "c": "3pJZ82Jbfztfpc5spjiC2V1EY5QOKhgbTujkgmOMlhJe5XIFCJ1nwlCnsbyVuxjncbCHODrHMEq7hWxOL/CGjzr3Yig3caa9LuV7pSxWQoIh4ytyHlIbeAQwpW2lzwuvtJXTGyfGF9IAbWoYXGSXow8hcVUSFYagYWYP9BS+TaKhEvuvUd3al634lSCTNnU9OVss2IiS71L/SlWBFCm/cFy8J2HqpaDNjyJLdHcgBtuaAWWmEFma4PIk/qpnvYdCtn7dIIJ1fUaw43Mr9W2hd1jgqVVinrQblcyFSEM14EF4ST90xn8bhSLmx2obFfFviJZHtbs4kpcQS1vpR0tPkccrkvVg3WUlGE3b0Lkysm7l+6ik9q+adTJ1eZy7msnFRVV9j76a5Fr6ov038sgtSCDT+ljc0K88Jo9fK26sQfDHILuTMvaOrj2+zgrleT1utGLBmynin2YdQ/QXkaw947QU+cWeC3ytfMKMkjBX2d8O0ywAN79weKusGXYLBtvmRfGigCY1oIUUovkSsHhP0i5/mMVVJf4WuzsXWM6sVmFpYbzllykphzsmV+OSqo6mL5RAD8000imkLjLh9G23aQIzWxGTb5esmVtERBtqMuzIcw+uSCZfDs8sezSUAf/6vYORjHGmEZUZpdyMDrSxyYWiJHLI6aGwMFlFB9N1LzlWb/l5tOq9u+/Jzxqhz10k6qGbKGDHw6z/XvLNSMFUhiXFcsNOjX8WvwbcgKORPReUZzMRoVixq3fpxmlE/K9/l1dC8PIT36sIMUyIMHc+1zwlJs8wnXNZX8kjZ+iuHFKtSnQ1TvxcnL2DcDKcETGK7tDuaHODCkHNPxVmXysGW8g7YpAnU0UPUVTyX92MWoTl9i+tmWFHejKPV3m2kC3Ysq5utQGFmCHGrwDIywL+Jh68mMJNCqu94FadJ4Oe2NvXdEQtoNu1UoKVuDm09BES0UcQFRfaizUKMLiDYKo8HjrLaTy5ig+KqytM9V0+ncK1s+7x8rcCBk61D78mx3viBa2gYsL3rnPrD9CQiWaBB0qMuqfOcABB8qYZLOndb4r+P7gN4B+nRo/u9VIQNKO2bBw1HUqDvyr/ziCBSsNyKuxVv22w2NEwe6oQeoDqgk22GMMJUe9OYY1zXDHIrac6vCuxd/9qXSg+HpGBGcKVumpjy0Q3K9B5cJbQZAWdaMY+PQ5q6QnyATJVs4Z/BbljR97CTojusdmDBLfXGZ0+ogfTtE1xTftApeHQiR97tcOcccZ+4JdAqRwJO7zfS72l3KgVGmHBUtCVnqrrCqQHxyc3xObFEW0r7Pwx1VD699gevXhn8j2WqZ5Hi277Nnyk+6iJlK9gcLv60PoVepdlsg24Ib0TYy56hIpc+NfdYaVKalfLJmtlLBC7Vj47J+ju5EshwrsMmuw73vA8QQ9f6DOuWmiSLUOqHBGV+7TXM/HbKiLo9UxwJ20Aov5s2Mum+s2pLmy1sMr45eNez6PyDGRVZWd7O+k4WMbn6iILUrkIBSkSBbP3jPw1JhWrPwm6m9A99F+ziAv2d6AKhUFvtjLh8JUoA9RHkX3PqaZ06BGErhc4wZz1TC7GGCGM3Zxej/2tm/oQrmsL7g6lBSybYvCYAM2ppxYhgsAaQCDRwl5Wk3JNt5JlEHPCL5MNPNr71cPweFRGVCkv3gc1qr6G7em/XcMaQLh/btIgoDJRUpCSpk4kibVyllLrdDFyt78tsXsAXPlx3Xhe37iGnxkwbn81NL1gi8hSDCkYnMXPLbqSDcGpRfqFg55+XBS5DZNksLvIEtxZYo8R8zcRuZjiyKRz4RizDu/iOtEm/bwaaG7B4eY+p+A0dLhba4y3OWjAQUerBuw0NifX1vQPgFby8D9jEXbEO0Dh9QLlXoxpG9XKipN/HO/VV1nzNgafoLxcU0eubcJ2bQVhu2gYl4SmOIILyXId1095UFK4w71B0K1OCyht+1t+HhUIAnOvf/aOZXTD2HGQuLJhV1B9BkPKELUiXaaJcj//ZSWlZt60coQbwKOIE2lQiPRO8rAPTvB8ewbzaRrEDsWjcB1sQjGyMKIJRYKYr8fYn41CDtL2qwAG3EonzTjrGvdItDQi4NEsYMnmi7fp78yVR5I8ut1O095ciALDYI0ct78VL9Cub7nF0G2okaf7JG+plf1vtav+9Mv/3ZS0xxTsiykMlnMI3R9KfDuVg1kCpWJspp2oCivGAPnquf850wbrLOm8A7smYHrirZykrBYafjuEzbIeNVRVtVa0FosEFSX+RJGGVXdT1AlrV43M1FG6iZ/YmoWzSGRdjYQnMUJ1VY2MJjzQjwrjfVe2r6WcmmzegUMj3Fb2mSZ2ueXiLRl+TGTuCLkcO3ANVnuPHSu1O8wIh4RXNfVm7hca9QUcFzrl/fubhmFz4WRMDHCv3F/Fwazp/eehltitsCiAsUmXGs7AlmSwsQzFuj/SgUkZm4LUFSSIWKFuhg2PTWH1uaF/NlNrpc64L6P8aKSsxFHMpDz1dNSlD8GJKgKBa7rJXkMPrglMoyZ6tamMQQnHbcMnXuZ8RDGbV6g7/FYsfy9Px8nsnP7F7rZwMSp++KDCzdQ3PKJzBQ6bUsifKfLa3WQXVq2cTMoC9l3R7IPrdsZLNzogl+yuvf9zTaMQhIB1DebKPU36cBSnOnIWfauk/m6M2L6aNqxxYBlQ5oZrGGa7P2GrD9+de+zjh8IyoWkPyhTHjIIq99Pp+cQYbUVa6pi9Fn6zoWaaohNKKQRikjDa4W3eP1WBDcBR4R9fc+VXg9IW3attUcVOY+iklXfvXIFbMbE6cnasa54be92yYJcwBigCGHpKxjOZU/9WS8xrhQX8JJ+dpcyN65iJ5paCSvgcZ9p3R1ekDtVWz5gAyr8VgRFhTzm1D7WdccDSRnmTCxu0IUnBA1YBBvnM133QyOj9Roolz9PTJaV5EcCF3z66y+ctTPvW+sD4UEpdBb4l1EMdOWa/uqxNwPUOZG5pjp6RmDEEILf3N3g2qD+80HpxOLcY+QwmP4bUy+hjXP2IRlbyh+sRHlunJl5A4PbGeOeJ4n0pVsj01EAR6JtDTVjIGNhNZ/q9NSbUr1NJXBiVPSAPuX6/FhNSfdCd5OucUA1+i94V8kIW9E/lsGm/Jx169cyexKm5oNfiS/a/tCN+Qrx/fMtQGc1HYjQA1lEFEhg6EuClSrEtFUq9+OP/t3iFgQ8ZpZvf3LaT9fC/4YYri6QWVHlTPu4ukXBYLTVixETWY1f2S6a+VfK0d4+t2G6pBu0WIMq6lOafJLzW8TvSAiy9HxCzMS7dvT3keBlTdcsB8vOY1taFQXKrYzXVPvRipGTNt0Gt3rfwRbixybx/dE6xx2tdcZGE/K7/Npc1gQ/112QjG6FUdUEq8lFAEl29jCD2k3w4l3PIhKJvc8Rpg1GDqASa6bKt0MBK+PyXfa3lqe/cH1vPS8/vpbHVMVuKxg51UaSZKLjUq7iJOwaaY8v5bdVBuBbhP0/TFhaAffSW0GtaW8kwEyOOBd9vHlHdAaWwFmANjHmjy95F84+SajV+sFNhcIN2hxzUDpUu92yQlbK3NrxTKKepRvZCW48GfRxp6GSfCRlMsbC9HivgmPgkC51pveKr4OGX5XJUg168L5XNGSTt6g8fATm35ZUwyFtmG2bRKzwtDycqLdYmeujA+VYYm5EHhoq+rarOalqJk7N5yPBk6+MsWCoOpMRJwWueMY0HUn9Ze3wwMKmMRPCwMoeBRTUMJO0Th/Lv0gJvFOw1UpIcT5WMs6Wg6L4qSasHRsESQZUc3nPTYdtm9azmuam7whUNOpergpAmi/yq7ngwt8Cd/D+P4GCcQPSMTs2gvz+aTWIR0XY3tjFJOQy8eUwe/FTMg1IqjZVH9KW7r7lgzzz/+m89XHWVikjoyPm1Z04kzWDbrqT/OllmXPwx+FYPCtVEi07B0zZaXV3ldToB6IwhgKNcPc5iYCrB5MuEa2c19J8crjtI1pkNuxNm3qEIu20MFuazOyaygPaKskm5JNKAGpzDzf7v91U/ds5yWoa9LfUVI5Mdsl8ESwHLmrr/wC2Czh23wIzXlCdk8e292AdD9iL87/zTOHsjF2TFSTyp25kNhfb+bw1KNLMjM6IPyCjwDdWZgZR6tANQG+gawrXnaThz0Wu8J46lejjuS8QDKFagT/8GYcF8rHcQeE76eYljxmpI7CFezSKgnbbOezIN+hgyLIq0EIWa1ycxFvtcE89Z0udI7VZP56ntIuB8eEIjHxsuymaOUmun9mPJHcEGRSk78fz3/P69apiuXgTBt+2UUZRTcwqqLjiSxSbpFu+wPD/6NnfMi+iLPGvvOkByRPZ/CylBBq3pKx5C8Mkisi9YDJGelmUsBqMnMDk7se18Y92ufK0pqNsa8sZT/rroqofqndiHXsEo/L4XT1auwfY2VrGEclvxFP2vGU2XXjpHXdH1m5ynX9ByFUF90u6pM+OkimaGFnFyfFqT6zZUkVU1hFPVvgZTvI8bdw33Tty9TzB3jh3wNa/94cAz64ZYBkYx11nwS8z9E6PcpnblXPpwzIAqDScVJO1jQo3u3N80gcxGWII8BYSTTHc33fCoNb70XtczS8ipnA8RF4itOxudrHbnHe+bp4QTTrCuPn7ScbPRiydprO7FZl6G/5dleRBnjIvpfpN43TLLkj5fLr0XFZ+vD2PD7C6Bpc6l7pfOhF1GjIwbj2wQY3jPhnojRikiVdE8+gmhqmCsTvQWkKmDUtmM7Uq2S3qBOn5eJvpKhlYv3QtEuMyd+8aKn/CqCUT5fxYQCjDwMeltjKgjf3qgppKBTqr7/Mrevjj6uQwjJZqMuonSCuv0Z90aL+re3hKb+bfWpQ9FsB2nS7FYaVbozR7ZmDYuvzQk1vRzMwKHZ9K4eAV96bkzlJ1BMFYkcQv7KaneHlFh5reGcXg3jo25bJV5WeJ5S6YOvt1k8fZ9Yz/q2C7jaK+5RGdKp7RaY4XjxVRdwTVrS1mFPOkcwdF2I3Pirm3mTwbBHXvopo10AKXUILs7g6PQTqWG0zmNvMgsX8RZr21EIR3UQQo7uBweFh+TnZEvPcPsPVuQUFS/rOTPJydzFMq+G6/YOesl6XhBBaoFzL7Xsg/glEEM+9Hv61Mp+HHolhGjbg6ygVtePZwXiqhmrBaJvQG9c3PdeWbH1I6Bc8Rk0iGq5RVZU6wt+8SeZxHJAcFCsV32hyvqRS3BR8QhrEj0BV9U59P7BpY/zg367PC7IdmMd4Qjb9Fsbc/bfvVdKGeqLxfWuL9KNvnUExr0NCi4cuioma7tTxQl/ExYvfwMeJEhVME3fYVGigZRyNu75ScwLJKjE8rV9C+J0yoYEjB0vSxxEV6ppbKbMR2sbbBuVXlz9y97s4FYsnsityrwubd3ChNv4GqxC/foOupmwlr+hA9ev+T0PZXdwd+UsYPxBQtteBWkztgkE3RJowDsDTPg4C5kuQS4TGdvs7SgMYUStRKXZeJkJMV3PcDRoFn+gNGkvxDdHOAtd9sKhsbfRmSKnpxO1GQBrwRdVwpbPhgSnZs2Sx++PT7vKu5OAIsum5DOXHbZ3DJL7S7h6gUgz37fUq+mquASu2Doei2LhmHWPQtyJd+L47I8uW+fC5YL3seTWcRY3REYtINs9PXidG59jccfHlqiq8MnKkEyK/xEY34K+llXSYxsCmEUJNiBNwU3GSCIKCDrjW7QaBYlHosjaNeoTxR6F0A9ehycTJyqpzkc5fE2QKRNS5fP3Qs3vMUlvZ74sJz52rlYTqOitE202vEFD3YjEG58lCGcZilz3RI7z+QB/7Vz7De1azuXCJcSPaQTqyqXS5y+ayXPLdIznM+pjRp6imU3H+cb9UEJNX66us2rAUS+j+cOQD8/KnjWx/8Of6Mn3Wztk1I4AgsUQ7KjVUdyytDf6NGo192n0YtD1UgzEb08DTAGhU2UVQgdsgrn8Zv6ge413TyqdgF7dNcA+x5KKFkO+NKb4puQPa81gFgI3B6yPlNKe6z56GWxqTZstGtUCHjWpQ7hSdNHKspK31aKGm2RqkDS3/JjQKjGh2QxX89nIH5tY/Lylc/9RZlux7W5K996mZDJ8i8+GpzrjB5R37ol/oXIlhaE0bSxsZj1BoElnYF942scZVR2zefe7xgRqNVH5DqS21gmftIdOTZJ9D1HXZBYkPLi8gWJmcQf6OK8yc+gTYb0uGyr0tVq/vMcGWzBPdIR6ANxSJlZoPsuqsSt75pGY7kN9yx5y3144WRkLmkZlKXtT2eFDu2g+NskAl2J8sun+PWNPp0VmmOkHt0EpdGeHHVyCaGxn5vcTn7wASbHXm40IlNKVogKHBffDyfadnp12JscIomJ0+e2s5wCFP9cC0MNI+XcoKcR65Wt1XMa7QYbj1UlAsB4HCenQeAahTbXmIMpLcTS6lj7+M308k5O00QIqkMKTj8U2QHJliNtpd2KNGv8qc2bJVdepwWRWJgyVXjgYT9A/MHPTa509HFO6Nhnj0Ks/RYYc64UlxmsgPT9raF4BnNl3V606q94fxxiQA6OW3z1zXG52gbhOVmdBF6N0SLhdbtUi2FISccwQlEHTVfUVXl/VMtGdciqe1skn4qsNnz/vL6BSRQAngO4PY1/z2G82iEBkrMzPwSKjl0IwtlbYjTt9fA7qQgGGBzp8m2yFaU2QBOHm+ePmNM6I9qsZNX2MKJwcYloQRmxk/wTCJmWK4V9w5MoomByVQ57edjFQGU8RK9gHatTZ5Wl0lfW1gDfThRP68rZFbbkEHzrx3m6AAMXIZF2FLqMFKJj9pPcUrroFwvcBlCylu3ZIn/Hitk2fNQQO6NdRcG+h5kzu/qbsV00+IAU5L4bKCPHzSXXEIsOBf4REMIcH2UEVAozo75chlIzr6LXKgSbJqh7xsabc5S5pIjX/55xQGuU3W/sk9aSP6TCoXGAxMqiwZtQqUGokYDMz6cJOcwxWWduKGj7xLJxwyw7PkdZo36QYkP31/x5BmVPm7EHtx2PDQUJ7LI3uCWsjGpenGrUVj+DRP17VjdQWQ9uSc8eHBXx2GCSiuNMSl3BYsx7sUejaCFEY9geG7+Fy2rfVA0hv2iymOBoaGJzefO/fUqaZSbphRgSPpuT2zSpNA/3erQWRIxU1jHBiM3uyVJcsTi6sClEppJMliVAdXHP4PPxIW96w7M+jrqVnYjFg2VXm1jpyjvGNyrI7Ut+O5qlxuwWR5Sy4St2y23v9vh0FSqgI41AqUTX6OrirXSWI7ibl4f2pjM56wQuz9A/D+0LXWkMU1fX251BzpJm3LF9YaAgvEZzGg0ybQRkJi/PNPadkLhvNGkXL2ia0aYJvsy/h0FlciFy46WiPZy2e7U4EiQTjVYIFkfC3gkthaz7t5W0mlxsPZJMyaR4heO/rU5z8egXuLaP334+g5dg6fREOVyEetzjdg18qJeYaX/ZSehDZuo5JcEN/cF6yF+lSo/DqtrBhy5D+URgE34EIBWNi44kmFLcG1H6lQNRpz4M1rcePaSYofb1+O9sg77iELJONpuRrV3T8g1wv100ZPDDLoHJvzDNiBv4Fe/2e35IkOlPd7lKGazH4pjE/IC+43mPdlL8tvwBos507HDD0wrdFNSf6BhbwILWC7aMiqRLoC/CQ43huc1ZJfiaDt3qE1lY51li+u9ygK1F8UjaPj6DgKRmCpPOTZwEmfckrr3qauUyCouYMfGIIaA/7j0LuxoNy/GWi54FTtWGcUvstgcNzfYW2gcfRCEvjXLj2oGJC6GLZ5mhDlUVAphP9cGZL4ZXWCjLQcDlSbS1BPSpYShHINQNZPjF3blha927dEoiE/pT5o2dsUpe/NUT6g4FjTMmBmlZO6LXEvuike7DzTz4VEbJpKJZ/4K45z9OCQqDRSRUmSeKY2PYSkeQEM7JiADk4xe0mBqgpYKOttry9XSUYNV56Q6jqceayReWg3s6e35B4QR4b9YdCF459ZWxLh2SUkKLfabVkK4g54mfWVicrkufBpY4RSATxuLnFC4yaNHufiBWXOe49aslcYUqpFkoStnbdcAOkmDFD7H/O3rLVbkrD3wDjKoYiwxgvy3iObvtPYrjXHVZZNAd419V6zxsDNkVOEb7F1UbxB10h39KIb8p/v9/27Wf+n7FBxqRsyCLZ/7yOgnRMg9ylNZ8dSj9KSZKEIgu7iAeqKWTbpp9KJHwO+hQ7Wyn4fbeRsnJ7EXAu2a2Y7d08gzF6uHZ/WuXh6UwAUUvUeS51t1u5pDqWmZGgpBsvgz1GQIKU2W3iowemLdnbFC0gop8pfPuFshmkJJbi6eJ1ZxEvwUXfX3pUep+rDx3+3Z8QsclepY8Ge4FchlJv/FsJuRXNiF8G4wU/LbZC2houEmIzisw9UDI3JRX+REjtx86dtvGtBvLHuSTJK5dbThKUktqo/IzZ9nob6wxw2OEFhRrhic9BwRHqBAYjRU+2tslFXTTVIDgeXRlf+OxkFYe/TqcIVhOFVzrnyV9yS+o8WDX0qMcV/B7i2HGCIB+1tiwt9OjRKHtLYbKYJSu+eBqS+ztRO+grPPIa9PZnXfyBD93AoGC77GLq4hsySwKC1hg82R30NpTLXkm6vCRjdVQKqxmM7Yite+k5KqNyD0qg1X+X/QVhqrkre3RZHUw+lRvVHFxwkhtdz5iZJssVKR5zEwuv7klrQvPp/DB0xVrt1NKQhM2MzAyny3ELlPU14X2X5Ke6n0W8o05xIbbNHr1KIYTdvkYqHQ3jneNZTBc/b56noiFl47gfR7yS5AMKLfkekNqKseVIaNdIGYIO7J+odPeo0SkMgLy/BDqdwdlXPOjVHtPRIq4u2xWTOo1/Da1jLn83wFiV3/QC0i3tIAM+OpMqN3pXZXGv2HSbi0Jf8MAMpkpWVjvKmWw/5O8dqKWkXPCSVY0OYIzRh1wqdvIdmjUl5Xmq4ccBHM5bQAAw9R81x5ScqmdehCeRigR4ru5VDDryXoDMMOmvqo/FgZpYENUzNrg1OTpxXHa9EJiMKSF7Brxe9haaJkFsym5lyUoJNiGOZaeEjJ+rZ+Bf4rTY13TTX8f60ykesC97eX60SgvcZinurHeRE2TY6clGDIfWDVgmABQ7VIt6if0ueM2sdqaAXUiNfZQ/ACp0w+MYjUlD97u4iiQOLKyLDZ+pHrDSLLGlWNEFwYmkqsOYelZF/pDJ0UOjjuR6UUe56pNSKbl8UwVy4UpVXSVFqi28Uo0G7OOYAfpy3zA0LIYGBWqzVgPV5cPUNa31eVoL7phBJa3NBnKh1Gals72Pk3sxi8+9wvgxwsgz4zY6+441/jdOz0GMj0SRQycJierVfSdBPf/X/9Ghayx3cnVzHiFc/C5Fk5v4Npy30gMkkPxdyRhAz9UID17HogYSWjiiO0IzY9W3jtuCrIMBXMuOPF0Jkx9EXAwWBHG8f9wKiKkIK8kfFCMyroLvgTtITna7qWk8/RRCYib57WyhXg4Cz9T0Tt/Z/EJhV8NDeyaUS4rJeaOhig7GRV3QoA819+Y56con2sreosnsGwGiWKNfVCIYSfcSiGrFQ4GThph7zHobgTd8fWm25r5f6G5wIUPJ1K0Bd3nuIhs+2shtVrUCuRNthDgq3UuqSi3IuRxSFzwjw0FzIufEL5RsB1oRXJ+X7ay2jaOr08ESL7Se8W8gLOAXKA2cjuxYUERzsY3AYtfimSsASwIDgy6SyksU9f6PtJk5YKpnYfctjG2bndtQiZ7MNtaRrrgZC8Uwo04Yj95CogoEobOtXn6nUnkf/vcnzdkSXZwdMiqHduJnDexyR7/UtZdjthvRsaegtKBmNVMeO4H9ZOJgeXMBVPScKzRMSewSrtAQIyDeIiDRALakrocXNcug5Ku6X++C17gL+B5fQGpgkE57NdILBuLe/B14d6sKuJosHcXXZEXGpJ3sa8YrOlhWjhVB3jlRzANM3TtMnhSqLKYEXJ0dzxNRAyGbKQVguhYj1+35t1LxEBeT6UN5ipgSos6XeMvnopK757V44QugMWuloKI7ZjQ+xlLy0Kb9lW1GO0MD1sLA9RFJM/8o90i9eUX1dy4BLehhwfgjH4yioHTz7o625F0utxqw1AhyS90BpU17O78umC9ucl1TpYk1opOxAt4ke5iQOgQxr/5K6dSX/r4nVpjT2r8BGFIhValJY3TH9qw8pxK+2FWHyL7TM39mNm+p3tQhYeDHFasHU/rO/0CiwfFJQBar8F3W95/jnXjmPs6ov/AytVvDcKVuKfiufg58J6TiZayr2NB+IHI/v2C6WtL0cKxvkI/wjZSgAAhmGmo+dNBCNYMp7OB1yc/QbQfZ+krc17Mom/+XFRBrlXdGLIolMIpVekWk5vHlmtf7pLnLTiftolSukk7QKIkeairdXXtyyaapMYE16CfIjYiX2sBRPTmBxsYh4kb0w9JH58juZ1fHdK6YwAR22OZ4hw3+AcgznSSCLnIUG+M6Nf4SZqBG526FxASB5PJ/ZliO5rMSJkA4od2gs/LmWgCdmEKcyw84FKyde5G/ljjXilRAymhGCw4s4aHNkJL/e8F1PN16q0/2hhG3hBObo7g+erv2BQAGqCVfIsXJteOL3aVsASjfqqcT4eTxXQ8/7x6eFbiNCrt4Z0BHFrUC1BWV79fsZNquejz0hO7+eSQUNMCt8HBUhdOr2t34dsRnGyXX1ol73i7bIOS3eh17AD/O24EpeJvcG1J2z4DArMKCmm17P0A9xJPGslmPJv6AtmPXLLAMGhBFWfhdT0uw9/uZi5rvqSY3E8MzdWxaGMv6ur45z05K4IkITlrvpBSJ06GVNgX0Nej9qLb07sO6NOeVV0ThTWCggo+gqwQ8ygOuFME3eUYckf7GCwB8nszgiA71H/10O/FZst3fuzXbmYlWycvQVriDM7YC59QizuUKZGdGKtleJ/yNSK0QvaEnL0lQVDwskdRoWoUelXZ/5GM7041IlliRSEWGjS70ESnKDj9etPT5lg1ma3uQHzXwxTXPxDh9KIkpTaleesWuBFcUGl5swfncjNm/5DeZTRkpLWlFtIFvwekyFIeEmlngea2ecXVSPB/ZrAFElgJ7S5yLQGxZRXBF7MrwZrcHiDWxH04asl6i0t7nLF1b+FIkzxoaWDYaWujcH2Bc+w3682KJKZCzd8H3XHDIwdfNAJmDfMUMRgcrajvuVXUyNhkZkM/0cSdg70z4cGaOS45btDn4mL7QzshDkHf3wjkyZE6BRuXGAsFfBWe5/qSh4Z6Ijh4F+DkhXvMbXLYV+S60DaJvMdVAEUNQroCQGXBnusb/oc2dYkR+sF5nZFNNPhbBPIggVyxonaXQ9ZVqjjISsekESggWAzJ5qkKnABxpaGXgJVTFJwMqPCV1Vh9JErEcfQOmobz7mS8safZBW0eMeaSjMAc51IE+olNBYJ2R3N3fL6sz+d0PcCgKA11DVCYahKBCzBdqapW/hwuWhbtF9NspuXWZ6Qnf5UlSvQdbUxBZyXDlBVekat1OKG+H8Tb054esMF524ZSRXwuSeUPpbhvNrqRcvvoeNMdGRyCWzb4hESE2cVIOv3OqNfhsa63i5dhMG/cl9kTZMH7Us+YpGGOcdQaCUO3daO4OiLgdwXGq2s7OsYPUuzouYD+5UF5ycEXmeUh9h6XRFeWTH6tWoUNvpx9EfygZjgJWUsTxMVqD0uceQ2Oe+Ui0eNohHBhkV11j1XhOZ/iRIuxy+CIe1GIXLPomUPGp5/OaTpszsnlgAzy8bpl5Z2IFBLBhAlOfYNtDQ0I0p5LvMqnn437Q1PnEf/rttqcfjy1VQ8vKWbgwdjJ+UWVqj9xfCgj1/cyHpUEuKGYjqPinFIIWcWfyE1buaFbR53k4W9qPELIviMLuXwH/aPLYHV9P9pw/2oP0zWa2dseFa2FBzAESLrTuHVA+zB/udqkfCP2N/GohrCbF7m2NV6qtqrIDwuFCQkWnQHHPDAyVtcpEV9JG4x+JUoDYT9W", "n": 310000};
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function unlock(pw) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(P.s), iterations: P.n, hash: 'SHA-256' },
+                                            base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(P.i) }, key, b64(P.c));
+  return new TextDecoder().decode(pt);
+}
+function show(html) { document.open(); document.write(html); document.close(); }
+const KEY = 'sd_pw';
+let saved = null;
+try { saved = localStorage.getItem(KEY); } catch (e) {}
+if (saved) unlock(saved).then(show).catch(() => { try { localStorage.removeItem(KEY); } catch (e) {} });
+document.getElementById('f').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const pw = document.getElementById('pw').value, btn = document.getElementById('go'), err = document.getElementById('err');
+  btn.disabled = true; btn.textContent = 'Sprawdzam…'; err.textContent = '';
+  try {
+    const html = await unlock(pw);
+    if (document.getElementById('rem').checked) { try { localStorage.setItem(KEY, pw); } catch (e) {} }
+    show(html);
+  } catch (e) {
+    err.textContent = 'Złe hasło. Spróbuj jeszcze raz.';
+    btn.disabled = false; btn.textContent = 'Wejdź';
+  }
+});
+</script>
 </body>
 </html>
